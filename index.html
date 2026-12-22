@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product Catalogue | Biotronix Care International</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f5f7fb;color:#122443;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;--blue:#155bed}
+header{background:white;border-bottom:1px solid #e3e8f0}
+.wrap{width:min(1224px,92%);margin:auto}
+nav,.brand,.shop,.tools,.filters,.caption,h1,label{display:flex;align-items:center}
+nav{min-height:86px;gap:30px}
+a{color:inherit;text-decoration:none}
+svg{flex:none}
+.brand{gap:10px;margin-right:auto}
+.brand strong{font-size:27px;letter-spacing:-1px;line-height:1}
+.brand small{display:block;font-size:10px;letter-spacing:1.55px;text-transform:uppercase;margin-top:4px;font-weight:600}
+.search{gap:10px;background:#f6f8fb;border:1px solid #dee5ef;border-radius:12px;color:#718098;padding:0 15px;width:min(34vw,390px)}
+input,button,select{font:inherit;color:inherit}
+input{height:44px;background:none;outline:0;border:none;width:100%;min-width:0;color:#172c48;font-size:15px}
+input::placeholder{color:#69788d}
+.search:focus-within,:focus-visible{outline:3px solid #80afff}
+.shop{gap:7px;color:#1456db;font-size:15px;font-weight:600}
+.shop:hover{text-decoration:underline}
+main{padding:44px 0 60px}
+h1{font-size:clamp(30px,3vw,42px);letter-spacing:-.045em;margin:0;gap:14px}
+#count{background:#e3ecff;color:#1658db;padding:5px 10px;letter-spacing:0;font-size:16px;border-radius:10px}
+p{color:#53657d;margin:10px 0 0;line-height:1.5}
+.tools{justify-content:space-between;margin:30px 0 22px;gap:14px;flex-wrap:wrap}
+.filters{gap:9px;flex-wrap:wrap}
+button,.sort{background:white;border:1px solid #dae2ed;color:#41536d;font-size:14px;font-weight:500;border-radius:24px;cursor:pointer}
+button{padding:11px 18px}
+button:hover{border-color:#85aefa}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.sort{position:relative;border-radius:10px}
+.sort svg{position:absolute;pointer-events:none;left:13px}
+.sort svg:last-child{left:auto;right:10px}
+select{appearance:none;border:0;background:transparent;padding:11px 31px 11px 40px;cursor:pointer;border-radius:10px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:21px}
+.card{display:flex;flex-direction:column;background:white;border-radius:18px;box-shadow:0 3px 9px #1f417006;border:1px solid #e2e8f1;padding:0 19px;transition:.2s}
+.card:hover{border-color:#a7c5fa;box-shadow:0 8px 22px #25497913;transform:translateY(-3px)}
+img{display:block;width:100%;height:clamp(200px,18vw,252px);object-fit:contain;padding:22px 2px}
+.caption{flex:1;align-items:flex-start;border-top:1px solid #edf0f5;padding:17px 0 22px;gap:12px;justify-content:space-between;font-size:16px;line-height:1.42;font-weight:600;letter-spacing:-.015em}
+ .card{position:relative}
+.caption{flex-direction:column;padding-bottom:16px}
+.caption a::after{content:"";position:absolute;inset:0;border-radius:18px}
+.share{position:relative;display:flex;align-items:center;justify-content:center;gap:7px;width:100%;color:white;background:var(--blue);border:0;border-radius:11px;padding:0 15px;height:46px;font-size:15px;font-weight:600}
+.share:hover{background:#1047c3}
+.share:active{background:#103a9d}
+dialog{color:inherit;border:0;border-radius:20px;padding:22px;width:min(390px,92vw);box-shadow:0 20px 60px #10234233}
+dialog::backdrop{background:#10234270}
+dialog h2{margin:5px 0;font-size:21px}
+dialog p{font-size:14px;margin:14px 0}
+#close{float:right;font-size:24px;padding:0;width:36px;height:36px}
+dialog .option{display:block;text-align:left;width:100%;padding:12px 14px;margin-top:8px;font-size:15px;border:1px solid #dae2ed;border-radius:11px;color:inherit}
+dialog .option:hover{background:#eef4ff}
+dialog [hidden]{display:none!important}
+#copy{background:var(--blue);color:white}
+textarea{width:100%;margin-top:10px;font:inherit}
+#empty{text-align:center;padding:60px 0}
+#empty button{color:var(--blue);margin-top:15px}
+@media(max-width:1050px){#grid{grid-template-columns:repeat(3,1fr);gap:15px}.filters{gap:6px}button{padding:10px 13px}}
+@media(max-width:790px){
+nav{flex-wrap:wrap;padding:16px 0;gap:16px}
+.search{order:3;width:100%}input{font-size:16px}
+#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+main{padding:26px 0 40px}
+.tools{margin:20px 0 16px}
+.filters{flex-wrap:nowrap;overflow:auto;scrollbar-width:none;padding:3px;margin:-3px}
+button{white-space:nowrap}
+.sort{display:none}
+img{height:36vw;padding:16px 0}
+}
+@media(max-width:540px){
+.brand strong{font-size:22px}.brand small{font-size:8px;letter-spacing:1.3px}.brand svg{width:36px;height:36px}
+.shop,p{font-size:14px}.shop{gap:4px}
+.card{padding:0 12px;border-radius:14px}
+.caption{padding:12px 0;flex-direction:column;font-size:14px;line-height:1.4}
+.share{width:100%;height:44px}
+h1{gap:8px;font-size:clamp(24px,7vw,30px)}
+#count{font-size:14px}
+}
+/* Remove the products-only class from body to restore the full catalogue. */
+.products-only header,.products-only .tools,.products-only #count{display:none}
+.products-only main{padding:clamp(20px,3vw,36px) 0 24px}
+.products-only h1{font-size:clamp(26px,3vw,36px)}
+.products-only main > p{margin:7px 0 22px;text-wrap:pretty}
+main > p strong{color:var(--blue)}
+</style>
+</head>
+<body class="products-only">
+<header><nav class="wrap">
+<a class="brand" href="./index.html" aria-label="Biotronix Care International home">
+<svg width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#155bed"/><path d="M16 8h10v10h11v10H26v10H16V28H6V18h10Z" fill="white" transform="translate(2)"/><path d="M5 24h11l4-8 5 14 4-7h12" fill="none" stroke="#155bed" stroke-width="2.5" stroke-linejoin="round"/></svg>
+<strong>Biotronix<small>Care International</small></strong></a>
+<label class="search"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" placeholder="Search products" aria-label="Search products"></label>
+<a class="shop" href="https://biotronixcareinternational.com/shop/" target="_blank" rel="noopener">Visit shop <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</nav></header>
+<main class="wrap">
+<h1>Product Catalogue <span id="count" aria-live="polite"></span></h1>
+<p>Tap a product to open WhatsApp with its details ready to send. Tap <strong>Share</strong> to copy the details or share on other platforms.</p>
+<div class="tools">
+<div class="filters" role="group" aria-label="Product categories"></div>
+<label class="sort"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 20V4L2 8m16-4v16l4-4M6 4l4 4m8 12-4-4"/></svg>
+<select aria-label="Sort products"><option>Featured</option><option>Name A–Z</option><option>Name Z–A</option></select>
+<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m3 6 5 5 5-5"/></svg></label>
+</div>
+<div id="grid"></div>
+<div id="empty" hidden>No products match your search.<br><button>Clear filters</button></div>
+<template><article class="card"><img alt=""><div class="caption">
+<a target="_blank" rel="noopener noreferrer"></a>
+<button class="share" aria-haspopup="dialog"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="M7.6 10.6 15.4 6.4M7.6 13.4l7.8 4.2"/></svg>Share</button>
+</div></article></template>
+</main>
+<dialog aria-labelledby="heading" aria-describedby="product">
+<button id="close" aria-label="Close">×</button>
+<h2 id="heading">Share product</h2>
+<p id="product"></p>
+<button class="option" id="copy">Copy product details</button>
+<textarea rows="4" readonly hidden aria-label="Product details"></textarea>
+<a class="option" id="facebook" target="_blank" rel="noopener noreferrer">Facebook</a>
+<a class="option" id="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+<a class="option" id="telegram" target="_blank" rel="noopener noreferrer">Telegram</a>
+<button class="option" id="more">More apps…</button>
+<div role="status"></div>
+</dialog>
+<script src="products.js"></script>
+<script>
+const get = s => document.querySelector(s);
+let category=0;
+['All products','Physiotherapy','Beauty & slimming','Rehabilitation','Fitness'].forEach((name,i)=>{
+ const button=document.createElement('button');
+ button.textContent=name;
+ button.onclick=()=>{category=i;render();button.scrollIntoView({block:'nearest',inline:'nearest'})};
+ get('.filters').append(button);
+});
+const dialog=get('dialog');
+get('#close').onclick=()=>dialog.close();
+dialog.onclick=e=>{
+ if(e.target===dialog && !dialog.matches(':hover'))dialog.close();
+};
+function openShare(p){
+ const url=encodeURIComponent(p.url);
+ const message=[p.title,p.description,p.url].join('\n\n');
+ const status=get('[role=status]'), field=get('textarea');
+ status.textContent='';
+ field.hidden=true;
+ get('#product').textContent=p.title;
+ get('#facebook').href='https://www.facebook.com/sharer/sharer.php?u='+url;
+ get('#linkedin').href='https://www.linkedin.com/sharing/share-offsite/?url='+url;
+ get('#telegram').href='https://t.me/share/url?url='+url+'&text='+encodeURIComponent(p.title);
+ get('#copy').onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(message);
+   status.textContent='Copied to clipboard.';
+  }catch{
+   field.hidden=false;
+   field.value=message;
+   field.select();
+   status.textContent='Copy the selected text manually.';
+  }
+ };
+ get('#more').hidden=!navigator.share;
+ get('#more').onclick=async()=>{
+  try{await navigator.share({title:p.title,text:p.title+'\n\n'+p.description,url:p.url})}
+  catch(e){if(e.name!=='AbortError')status.textContent='Sharing unavailable. Copy the product details instead.'}
+ };
+ dialog.showModal();
+}
+function render(){
+ const query=get('input').value.trim().toLowerCase();
+ const list=products.filter(p=>(!category||category===p.category)&&p.title.toLowerCase().includes(query));
+ const order=get('select').selectedIndex;
+ if(order)list.sort((a,b)=>a.title.localeCompare(b.title)*(order===1?1:-1));
+ document.querySelectorAll('.filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i===category));
+ get('#count').textContent=list.length;
+ get('#empty').hidden=!!list.length;
+ get('#grid').replaceChildren(...list.map(p=>{
+  const card=get('template').content.firstElementChild.cloneNode(true);
+  card.querySelector('img').src=p.image;
+  const link=card.querySelector('a');
+  link.textContent=p.title;
+  const share=card.querySelector('button');
+  share.setAttribute('aria-label','Share '+p.title);
+  share.onclick=()=>openShare(p);
+  link.setAttribute('aria-label','Share '+p.title+' on WhatsApp');
+  link.href='https://wa.me/?text='+encodeURIComponent('*'+p.title+'*\n\n'+p.description+'\n\n'+p.url);
+  return card;
+ }));
+}
+get('input').oninput=get('select').onchange=render;
+get('#empty button').onclick=()=>{get('input').value='';category=0;render();get('.filters').scrollLeft=0};
+render();
+</script>
+</body>
+</html>
